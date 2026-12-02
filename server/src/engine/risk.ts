@@ -50,7 +50,7 @@ export function rankHotspots(graph: DependencyGraph, history: FileHistory[] | nu
 
     const reasons: string[] = [];
     if (h && pch >= 0.85) reasons.push(`changed ${h.commits} times (${h.recentCommits} in the last 90 days)`);
-    if (pc >= 0.85) reasons.push(`complexity ${n.complexity}, higher than ${Math.round(pc * 100)}% of files`);
+    if (pc >= 0.85) reasons.push(`complexity ${n.complexity}, more complex than ${Math.min(99, Math.floor(pc * 100))}% of files`);
     if (n.blastRadius >= 5 && pg >= 0.8) reasons.push(`${n.blastRadius} files depend on it directly or indirectly`);
     if (h && h.fixCommits >= 3) reasons.push(`${h.fixCommits} bug-fix commits touched it`);
     if (h && h.busFactor === 1 && h.commits >= 8) reasons.push(`${Math.round(h.topAuthorShare * 100)}% of changes are by ${h.topAuthor}`);
